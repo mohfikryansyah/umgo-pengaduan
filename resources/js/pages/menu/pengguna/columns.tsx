@@ -101,7 +101,7 @@ export const columns: ColumnDef<User>[] = [
     },
     {
         accessorKey: 'nim',
-        id: 'nim',
+        id: 'NIM',
         header: ({ column }) => {
             return (
                 <Button variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}>

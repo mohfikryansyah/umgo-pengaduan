@@ -28,6 +28,7 @@ class User extends Authenticatable
         'password',
         'username',
         'avatar',
+        'kartu_tanda_mahasiswa',
         'nim',
     ];
 

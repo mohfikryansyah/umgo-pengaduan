@@ -21,6 +21,7 @@ class UserController extends Controller
                     'username   ' => $user->username,
                     'email' => $user->email,
                     'avatar' => $user->avatar,
+                    'nim' => $user->nim,
                     'created_at' => $user->created_at,
                     'role_names' => $user->getRoleNames(),
                 ];

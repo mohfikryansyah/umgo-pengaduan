@@ -32,6 +32,10 @@ Route::middleware('guest')->group(function () {
 
     Route::post('reset-password', [NewPasswordController::class, 'store'])
         ->name('password.store');
+
+    Route::post('register/check-nim', [RegisteredUserController::class, 'checkNim'])
+        ->middleware(['guest', 'throttle:10,1'])
+        ->name('register.check-nim');
 });
 
 Route::middleware('auth')->group(function () {

@@ -7,10 +7,9 @@ import { Menu } from 'lucide-react';
 import NavLogo from './nav-logo';
 
 export const NAV_ITEMS = [
-    { label: 'Home', href: '#', current: true },
-    { label: 'About', href: '#' },
-    { label: 'Services', href: '#' },
-    { label: 'Contact', href: '#' },
+    { label: 'Beranda', href: '#', current: true },
+    { label: 'Statistik', href: '#' },
+    { label: 'Daftar Pengaduan', href: '#' },
 ];
 
 export function NavLink({ label, href, current = false }: { label: string; href: string; current?: boolean }) {
@@ -53,7 +52,7 @@ export default function Navbar() {
                             {auth.user ? (
                                 <Link
                                     href={route('dashboard')}
-                                    className="inline-block rounded-sm bg-transparent px-5 py-1.5 text-sm leading-normal font-medium text-white outline outline-yellow-50 transition-all duration-300 hover:-translate-y-0.5 transform"
+                                    className="inline-block transform rounded-sm bg-transparent px-5 py-1.5 text-sm leading-normal font-medium text-white outline outline-yellow-50 transition-all duration-300 hover:-translate-y-0.5"
                                 >
                                     Dashboard
                                 </Link>
@@ -61,13 +60,13 @@ export default function Navbar() {
                                 <>
                                     <Link
                                         href={route('login')}
-                                        className="inline-block rounded-sm bg-transparent px-5 py-1.5 text-sm leading-normal font-medium text-white outline hover:text-yellow-400 outline-white hover:outline-yellow-400 transition-all duration-300 hover:-translate-y-0.5  transform"
+                                        className="inline-block transform rounded-sm bg-transparent px-5 py-1.5 text-sm leading-normal font-medium text-white outline outline-white transition-all duration-300 hover:-translate-y-0.5 hover:text-yellow-400 hover:outline-yellow-400"
                                     >
                                         Log In
                                     </Link>
                                     <Link
                                         href={route('register')}
-                                        className="inline-block rounded-sm bg-yellow-400 px-5 py-1.5 text-sm leading-normal font-medium transition-all duration-300 hover:-translate-y-0.5  transform"
+                                        className="inline-block transform rounded-sm bg-yellow-400 px-5 py-1.5 text-sm leading-normal font-medium transition-all duration-300 hover:-translate-y-0.5"
                                     >
                                         Register
                                     </Link>
@@ -76,7 +75,6 @@ export default function Navbar() {
                         </div>
                     </div>
 
-                    {/* Mobile Menu */}
                     <Sheet>
                         <SheetTrigger asChild>
                             <Button variant="outline" className="md:hidden">
@@ -88,12 +86,35 @@ export default function Navbar() {
                                 {NAV_ITEMS.map((item) => (
                                     <NavLink key={item.label} {...item} />
                                 ))}
+                                {isMobile &&
+                                    (auth.user ? (
+                                        <Link
+                                            href={route('dashboard')}
+                                            className="inline-block transform rounded-sm bg-transparent px-5 py-1.5 text-sm leading-normal font-medium text-white outline outline-yellow-50 transition-all duration-300 hover:-translate-y-0.5"
+                                        >
+                                            Dashboard
+                                        </Link>
+                                    ) : (
+                                        <>
+                                            <Link
+                                                href={route('login')}
+                                                className="inline-block transform rounded-sm bg-blue-500 px-5 py-1.5 text-sm leading-normal font-medium text-white transition-all duration-300 hover:-translate-y-0.5"
+                                            >
+                                                Log In
+                                            </Link>
+
+                                            <Link
+                                                href={route('register')}
+                                                className="inline-block transform rounded-sm bg-yellow-400 px-5 py-1.5 text-sm leading-normal font-medium transition-all duration-300 hover:-translate-y-0.5"
+                                            >
+                                                Register
+                                            </Link>
+                                        </>
+                                    ))}
                             </ul>
                         </SheetContent>
                     </Sheet>
                 </div>
-
-                {/* Desktop Menu */}
             </div>
         </nav>
     );

@@ -237,7 +237,9 @@ export const columns: ColumnDef<Pengaduan>[] = [
                                                 </AlertDialogHeader>
                                                 <AlertDialogFooter>
                                                     <AlertDialogCancel>Batal</AlertDialogCancel>
-                                                    <AlertDialogAction className="bg-sky-800" onClick={() => handleApprove(row.original, true)}>Ya, saya yakin!</AlertDialogAction>
+                                                    <AlertDialogAction className="bg-sky-800" onClick={() => handleApprove(row.original, true)}>
+                                                        Ya, saya yakin!
+                                                    </AlertDialogAction>
                                                 </AlertDialogFooter>
                                             </AlertDialogContent>
                                         </AlertDialog>

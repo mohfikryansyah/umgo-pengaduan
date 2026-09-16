@@ -30,6 +30,12 @@ const mainNavItems: NavItem[] = [
         href: route('daftar.user'),
         icon: UsersIcon,
         roles: ['admin'],
+    },
+    {
+        title: 'Master Data Mahasiswa',
+        href: route('master-data-mahasiswa.index'),
+        icon: UsersIcon,
+        roles: ['admin'],
     }
 ];
 

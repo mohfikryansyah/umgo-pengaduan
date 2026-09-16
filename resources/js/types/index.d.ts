@@ -30,6 +30,10 @@ export interface SharedData {
     auth: Auth;
     ziggy: Config & { location: string };
     sidebarOpen: boolean;
+    flash: {
+        success?: string;
+        error?: string;
+    };
     [key: string]: unknown;
 }
 
@@ -46,6 +50,14 @@ export interface User {
     updated_at: string;
     roles_list: string[];
     [key: string]: unknown;
+}
+
+export interface MasterDataMahasiswa {
+    id: number;
+    nim: string;
+    nama: string;
+    created_at: string;
+    updated_at: string;
 }
 
 export interface Pengaduan {
@@ -101,4 +113,22 @@ export interface Tanggapan {
     tanggapan: string;
     created_at: string;
     updated_at: string;
+}
+
+export interface PengaduanNotificationItem {
+    id: string;
+    jenis: 'umum' | 'khusus';
+    judul: string;
+    label: string;
+    created_at: string;
+    url: string;
+}
+
+export interface PengaduanNotifications {
+    items: PengaduanNotificationItem[];
+    count: number;
+}
+
+export interface SharedData extends PageProps {
+    notifications: PengaduanNotifications | null;
 }

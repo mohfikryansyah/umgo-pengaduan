@@ -1,17 +1,16 @@
 <?php
 
-use App\Models\User;
-use Inertia\Inertia;
-use App\Models\Pengaduan;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\UserController;
-use App\Services\Dashboard\DashboardService;
-use App\Http\Controllers\PengaduanController;
 use App\Http\Controllers\ExportPengaduanController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MasterDataMahasiswaController;
+use App\Http\Controllers\PengaduanController;
 use App\Http\Controllers\PengaduanKhususController;
 use App\Http\Controllers\TanggapanPengaduanController;
+use App\Http\Controllers\UserController;
+use App\Services\Dashboard\DashboardService;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -27,11 +26,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/users', [UserController::class, 'index'])->name('daftar.user')->middleware('role:admin');
     Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('delete.user')->middleware('role:admin');
 
+    Route::resource('master-data-mahasiswa', MasterDataMahasiswaController::class)->middleware('role:admin');
+
     Route::resource('khusus/pengaduan-khusus', PengaduanKhususController::class)
         ->parameters(['pengaduan-khusus' => 'pengaduanKhusus'])
         ->middlewareFor(['create', 'store'], 'role:mahasiswa')
         ->middlewareFor(['destroy', 'update'], 'role:admin');
     Route::put('pengaduan-khusus/update-validasi-rektor/{pengaduanKhusus}', [PengaduanKhususController::class, 'updateValidasi'])->name('pengaduan.khusus.update.validasi')->middleware('role:rektor');
+
+    Route::post('/master-data-mahasiswa/import', [MasterDataMahasiswaController::class, 'import'])
+        ->name('master-data-mahasiswa.import');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
