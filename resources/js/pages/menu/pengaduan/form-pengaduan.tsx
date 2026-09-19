@@ -99,7 +99,7 @@ export default function FormPengaduan() {
                                     lainnya.
                                 </p>
                             </Label>
-                            <Label
+                            {/* <Label
                                 htmlFor="Khusus"
                                 className="has-[[data-state=checked]]:border-ring has-[[data-state=checked]]:bg-input/30 flex flex-1 flex-col rounded-lg border p-3 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
                             >
@@ -110,7 +110,7 @@ export default function FormPengaduan() {
                                 <p className="text-muted-foreground mt-1 ml-6 text-xs">
                                     Pengaduan sensitif, rahasia, atau tidak bisa dikategorikan secara umum. Misalnya: tindakan kekerasan, pelecehan
                                 </p>
-                            </Label>
+                            </Label> */}
                         </RadioGroup>
                     </div>
                     <div className="grid gap-2">
