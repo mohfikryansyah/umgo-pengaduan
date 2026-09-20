@@ -20,8 +20,8 @@ class ProfileUpdateRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'nim' => [
                 'required',
-                'numeric',
-                'digits:9',
+                'string',
+                'max:9',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
             'username' => [

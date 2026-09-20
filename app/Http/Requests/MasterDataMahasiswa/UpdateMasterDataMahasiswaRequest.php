@@ -18,7 +18,7 @@ class UpdateMasterDataMahasiswaRequest extends FormRequest
             'nim' => [
                 'required',
                 'string',
-                'max:255',
+                'max:9',
                 Rule::unique('master_data_mahasiswas', 'nim')->ignore($this->route('master_data_mahasiswa')),
             ],
             'nama_lengkap' => ['required', 'string', 'max:255'],
