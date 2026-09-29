@@ -24,9 +24,10 @@ class PengaduanKhususController extends Controller
             $pengaduans = PengaduanKhusus::latest()->get();
         } elseif ($user->hasRole('mahasiswa')) {
             $pengaduans = PengaduanKhusus::where('user_id', $user->id)->latest()->get();
+        } else {
+            return back()->with('error', 'Anda tidak memiliki akses untuk melihat pengaduan khusus.');
         }
 
-        
         return Inertia::render('menu/pengaduan-khusus/index', compact('pengaduans'));
     }
 
