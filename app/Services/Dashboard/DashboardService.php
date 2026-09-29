@@ -20,7 +20,7 @@ class DashboardService
 
         if ($bidang) {
             $queryPengaduanUmum->where('bidang', $bidang);
-            $queryPengaduanKhusus->where('bidang', $bidang);
+            // $queryPengaduanKhusus->where('bidang', $bidang);
         }
 
         // Generate Chart Data Gabungan
