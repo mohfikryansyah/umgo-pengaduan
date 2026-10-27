@@ -21,7 +21,7 @@ import { router, usePage } from '@inertiajs/react';
 import { ColumnDef } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
-import { ArrowUpDown, Check, Eye, Trash2, TriangleAlert, X } from 'lucide-react';
+import { ArrowUpDown, Eye, Trash2, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'react-hot-toast';
 
@@ -226,8 +226,8 @@ export const columns: ColumnDef<Pengaduan>[] = [
                                     <div className="flex">
                                         <AlertDialog>
                                             <AlertDialogTrigger asChild>
-                                                <Button variant="ghost" className="size-8">
-                                                    <Check className="text-green-500" />
+                                                <Button variant="ghost" className="size-8 text-green-500">
+                                                    Konfirmasi
                                                 </Button>
                                             </AlertDialogTrigger>
                                             <AlertDialogContent>
@@ -245,8 +245,8 @@ export const columns: ColumnDef<Pengaduan>[] = [
                                         </AlertDialog>
                                         <AlertDialog>
                                             <AlertDialogTrigger asChild>
-                                                <Button variant="ghost" className="size-8">
-                                                    <X className="text-red-500" />
+                                                <Button variant="ghost" className="size-8 text-red-500">
+                                                    Tolak
                                                 </Button>
                                             </AlertDialogTrigger>
                                             <AlertDialogContent>

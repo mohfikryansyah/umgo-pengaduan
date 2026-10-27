@@ -17,15 +17,13 @@ class PengaduanKhususController extends Controller
      */
     public function index()
     {
-        /** @var \App\Models\User */
+         /** @var \App\Models\User */
         $user = Auth::user();
 
         if ($user->hasRole('admin') || $user->hasRole('rektor')) {
             $pengaduans = PengaduanKhusus::latest()->get();
         } elseif ($user->hasRole('mahasiswa')) {
             $pengaduans = PengaduanKhusus::where('user_id', $user->id)->latest()->get();
-        } else {
-            return back()->with('error', 'Anda tidak memiliki akses untuk melihat pengaduan khusus.');
         }
 
         return Inertia::render('menu/pengaduan-khusus/index', compact('pengaduans'));
