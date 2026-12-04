@@ -23,7 +23,7 @@ class StoreMasterDataMahasiswaRequest extends FormRequest
     {
         return [
             'nim' => ['required', 'string', 'max:20', 'unique:master_data_mahasiswas,nim'],
-            'nama_lengkap' => ['required', 'string', 'max:255'],
+            'nama_lengkap' => ['required', 'string', 'max:255', 'regex:/^[\pL\s]+$/u'],
         ];
     }
 

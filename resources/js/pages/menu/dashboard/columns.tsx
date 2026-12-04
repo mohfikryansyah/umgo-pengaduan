@@ -188,7 +188,7 @@ export const columns: ColumnDef<Pengaduan>[] = [
                             </Dialog>
                         )}
 
-                        {row.original.validasi_rektor === null && (
+                        {/* {row.original.validasi_rektor === null && (
                             <>
                                 {hasRole(auth.user, ['rektor']) && (
                                     <div className="flex">
@@ -233,7 +233,7 @@ export const columns: ColumnDef<Pengaduan>[] = [
                                     </div>
                                 )}
                             </>
-                        )}
+                        )} */}
                     </div>
                 </>
             );

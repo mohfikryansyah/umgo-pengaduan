@@ -48,7 +48,7 @@ class PengaduanKhususController extends Controller
             'waktu_kejadian' => 'required|date',
             'tempat_kejadian' => 'required|max:100',
             'berkas' => 'required|array|min:1',
-            'berkas.*' => 'required|mimes:jpg,jpeg,png|file|max:1024',
+            'berkas.*' => 'required|mimes:jpg,jpeg,png,pdf|file|max:1024',
             'anonim' => 'required|boolean',
         ]);
 
@@ -128,6 +128,18 @@ class PengaduanKhususController extends Controller
         $validatedData = $request->validate([
             'validasi_rektor' => 'required|boolean'
         ]);
+
+        if ($validatedData['validasi_rektor']) {
+            $pengaduanKhusus->status()->update([
+                'tindakan' => 'Pengaduan telah divalidasi oleh Rektor',
+                'status' => 'Diproses'
+            ]);
+        } else {
+            $pengaduanKhusus->status()->update([
+                'tindakan' => 'Pengaduan ditolak oleh Rektor',
+                'status' => 'Ditolak'
+            ]);
+        }
 
         $pengaduanKhusus->update([
             'validasi_rektor' => $validatedData['validasi_rektor']

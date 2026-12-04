@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\RegisterUserController;
 use App\Http\Controllers\ExportPengaduanController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MasterDataMahasiswaController;
@@ -13,6 +14,14 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('users/check-username', [RegisterUserController::class, 'checkUsername'])
+        ->middleware('throttle:60,1')
+        ->name('users.check-username');
+    Route::get('users/create', [RegisterUserController::class, 'create'])->name('admin.users.create');
+    Route::post('users', [RegisterUserController::class, 'store'])->name('admin.users.store');
+});
 
 Route::middleware('auth')->group(function () {
     Route::resource('umum/pengaduan', PengaduanController::class)

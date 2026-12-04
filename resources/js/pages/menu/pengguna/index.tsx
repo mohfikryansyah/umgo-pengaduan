@@ -9,17 +9,18 @@ import { columns } from './columns';
 
 export default function Index({ users }: { users: User[] }) {
     const { auth } = usePage<SharedData>().props;
+    console.log(auth.user);
     return (
         <AppLayout>
             <Head title='Pengguna'/>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <HeadingSmall title="Daftar Pengguna" />
                 <DataTable columns={columns} data={users}>
-                    {/* {hasRole(auth.user, ['mahasiswa']) && (
-                        <Link href={route('pengaduan.create')}>
+                    {hasRole(auth.user, ['admin']) && (
+                        <Link href={route('admin.users.create')}>
                             <Button className="h-8 bg-emerald-600 transition-colors duration-300 hover:bg-emerald-700">Buat Pengguna</Button>
                         </Link>
-                    )} */}
+                    )}
                 </DataTable>
             </div>
         </AppLayout>

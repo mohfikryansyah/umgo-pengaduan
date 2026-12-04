@@ -187,7 +187,7 @@ export const columns: ColumnDef<Pengaduan>[] = [
                             <Eye className="h-4 w-4 text-gray-800" />
                         </Button>
 
-                        {hasRole(auth.user, ['admin']) && (
+                        {hasRole(auth.user, ['admin']) &&  (
                             <Dialog open={openDialog} onOpenChange={(open) => setOpenDialog(open)}>
                                 <DialogTrigger asChild>
                                     <Button variant="ghost" size="sm">
@@ -218,53 +218,6 @@ export const columns: ColumnDef<Pengaduan>[] = [
                                     </div>
                                 </DialogContent>
                             </Dialog>
-                        )}
-
-                        {row.original.validasi_rektor === null && (
-                            <>
-                                {hasRole(auth.user, ['rektor']) && (
-                                    <div className="flex">
-                                        <AlertDialog>
-                                            <AlertDialogTrigger asChild>
-                                                <Button variant="ghost" className="size-8 text-green-500">
-                                                    Konfirmasi
-                                                </Button>
-                                            </AlertDialogTrigger>
-                                            <AlertDialogContent>
-                                                <AlertDialogHeader>
-                                                    <AlertDialogTitle>Apakah Anda yakin ingin memvalidasi pengaduan ini?</AlertDialogTitle>
-                                                    <AlertDialogDescription>Aksi ini tidak dapat dibatalkan.</AlertDialogDescription>
-                                                </AlertDialogHeader>
-                                                <AlertDialogFooter>
-                                                    <AlertDialogCancel>Batal</AlertDialogCancel>
-                                                    <AlertDialogAction className="bg-sky-800" onClick={() => handleApprove(row.original, true)}>
-                                                        Ya, saya yakin!
-                                                    </AlertDialogAction>
-                                                </AlertDialogFooter>
-                                            </AlertDialogContent>
-                                        </AlertDialog>
-                                        <AlertDialog>
-                                            <AlertDialogTrigger asChild>
-                                                <Button variant="ghost" className="size-8 text-red-500">
-                                                    Tolak
-                                                </Button>
-                                            </AlertDialogTrigger>
-                                            <AlertDialogContent>
-                                                <AlertDialogHeader>
-                                                    <AlertDialogTitle>Apakah Anda yakin ingin menolak pengaduan ini?</AlertDialogTitle>
-                                                    <AlertDialogDescription>Aksi ini tidak dapat dibatalkan.</AlertDialogDescription>
-                                                </AlertDialogHeader>
-                                                <AlertDialogFooter>
-                                                    <AlertDialogCancel>Batal</AlertDialogCancel>
-                                                    <AlertDialogAction className="bg-red-500" onClick={() => handleReject(row.original, false)}>
-                                                        Ya, saya yakin!
-                                                    </AlertDialogAction>
-                                                </AlertDialogFooter>
-                                            </AlertDialogContent>
-                                        </AlertDialog>
-                                    </div>
-                                )}
-                            </>
                         )}
                     </div>
                 </>

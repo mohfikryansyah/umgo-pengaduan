@@ -21,7 +21,7 @@ import { router, usePage } from '@inertiajs/react';
 import { ColumnDef } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
-import { ArrowUpDown, Check, Eye, Trash2, TriangleAlert, X } from 'lucide-react';
+import { ArrowUpDown, Eye, Trash2, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'react-hot-toast';
 
@@ -144,34 +144,6 @@ export const columns: ColumnDef<PengaduanKhusus>[] = [
                 });
             };
 
-            const handleReject = (pengaduanKhusus: PengaduanKhusus, validasi_rektor: boolean) => {
-                setDisableButton(true);
-                router.put(route('pengaduan.khusus.update.validasi', { pengaduanKhusus, validasi_rektor }), undefined, {
-                    onSuccess: () => {
-                        toast.success('Pengaduan berhasil divalidasi!');
-                        setDisableButton(false);
-                    },
-                    onError: () => {
-                        toast.error('Terjadi kesalahan saat memvalidasi pengaduan.');
-                        setDisableButton(false);
-                    },
-                });
-            };
-
-            const handleApprove = (pengaduanKhusus: PengaduanKhusus, validasi_rektor: boolean) => {
-                setDisableButton(true);
-                router.put(route('pengaduan.khusus.update.validasi', { pengaduanKhusus, validasi_rektor }), undefined, {
-                    onSuccess: () => {
-                        toast.success('Pengaduan berhasil divalidasi!');
-                        setDisableButton(false);
-                    },
-                    onError: () => {
-                        toast.error('Terjadi kesalahan saat memvalidasi pengaduan.');
-                        setDisableButton(false);
-                    },
-                });
-            };
-
             const { auth } = usePage<SharedData>().props;
 
             return (
@@ -216,53 +188,6 @@ export const columns: ColumnDef<PengaduanKhusus>[] = [
                                     </div>
                                 </DialogContent>
                             </Dialog>
-                        )}
-
-                        {row.original.validasi_rektor === null && (
-                            <>
-                                {hasRole(auth.user, ['rektor']) && (
-                                    <div className="flex">
-                                        <AlertDialog>
-                                            <AlertDialogTrigger asChild>
-                                                <Button variant="ghost" className="size-8">
-                                                    <Check className="text-green-500" />
-                                                </Button>
-                                            </AlertDialogTrigger>
-                                            <AlertDialogContent>
-                                                <AlertDialogHeader>
-                                                    <AlertDialogTitle>Apakah Anda yakin ingin menyetujui pengaduan ini?</AlertDialogTitle>
-                                                    <AlertDialogDescription>Aksi ini tidak dapat dibatalkan.</AlertDialogDescription>
-                                                </AlertDialogHeader>
-                                                <AlertDialogFooter>
-                                                    <AlertDialogCancel>Batal</AlertDialogCancel>
-                                                    <AlertDialogAction className="bg-sky-800" onClick={() => handleApprove(row.original, true)}>
-                                                        Ya, saya yakin!
-                                                    </AlertDialogAction>
-                                                </AlertDialogFooter>
-                                            </AlertDialogContent>
-                                        </AlertDialog>
-                                        <AlertDialog>
-                                            <AlertDialogTrigger asChild>
-                                                <Button variant="ghost" className="size-8">
-                                                    <X className="text-red-500" />
-                                                </Button>
-                                            </AlertDialogTrigger>
-                                            <AlertDialogContent>
-                                                <AlertDialogHeader>
-                                                    <AlertDialogTitle>Apakah Anda yakin ingin menolak pengaduan ini?</AlertDialogTitle>
-                                                    <AlertDialogDescription>Aksi ini tidak dapat dibatalkan.</AlertDialogDescription>
-                                                </AlertDialogHeader>
-                                                <AlertDialogFooter>
-                                                    <AlertDialogCancel>Batal</AlertDialogCancel>
-                                                    <AlertDialogAction className="bg-red-500" onClick={() => handleReject(row.original, false)}>
-                                                        Ya, saya yakin!
-                                                    </AlertDialogAction>
-                                                </AlertDialogFooter>
-                                            </AlertDialogContent>
-                                        </AlertDialog>
-                                    </div>
-                                )}
-                            </>
                         )}
                     </div>
                 </>

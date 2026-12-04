@@ -2,6 +2,17 @@ import DetailPengaduan from '@/components/detail-pengaduan';
 import InputError from '@/components/input-error';
 import Timeline from '@/components/timeline';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -14,10 +25,10 @@ import { useInitials } from '@/hooks/use-initials';
 import AppLayout from '@/layouts/app-layout';
 import { cn } from '@/lib/utils';
 import { BreadcrumbItem, Pengaduan, SharedData } from '@/types';
-import { useForm, usePage } from '@inertiajs/react';
+import { router, useForm, usePage } from '@inertiajs/react';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
-import { FormEventHandler } from 'react';
+import { FormEventHandler, useState } from 'react';
 import toast from 'react-hot-toast';
 import FormTanggapan from './form-tanggapan';
 
@@ -66,6 +77,19 @@ export default function ShowPengaduan({ pengaduan }: Props) {
             },
             onError: () => toast.error('Gagal memperbarui status'),
         });
+    };
+
+    const [disableButton, setDisableButton] = useState(false);
+    const [openDialog, setOpenDialog] = useState(false);
+
+    const handleReject = (pengaduan: Pengaduan, validasi_rektor: boolean) => {
+        setDisableButton(true);
+        router.put(route('pengaduan.update.validasi', { pengaduan, validasi_rektor }));
+    };
+
+    const handleApprove = (pengaduan: Pengaduan, validasi_rektor: boolean) => {
+        setDisableButton(true);
+        router.put(route('pengaduan.update.validasi', { pengaduan, validasi_rektor }));
     };
 
     return (
@@ -144,6 +168,44 @@ export default function ShowPengaduan({ pengaduan }: Props) {
                                                 <span className="text-muted-foreground truncate text-xs">{user.nim}</span>
                                             </div>
                                         </div>
+                                    </div>
+                                )}
+                                {hasRole(auth.user, ['rektor']) && pengaduan.validasi_rektor === null && (
+                                    <div className="mt-4 flex gap-2">
+                                        <AlertDialog>
+                                            <AlertDialogTrigger asChild>
+                                                <Button className="bg-sky-800">Konfirmasi</Button>
+                                            </AlertDialogTrigger>
+                                            <AlertDialogContent>
+                                                <AlertDialogHeader>
+                                                    <AlertDialogTitle>Apakah Anda yakin ingin memvalidasi pengaduan ini?</AlertDialogTitle>
+                                                    <AlertDialogDescription>Aksi ini tidak dapat dibatalkan.</AlertDialogDescription>
+                                                </AlertDialogHeader>
+                                                <AlertDialogFooter>
+                                                    <AlertDialogCancel>Batal</AlertDialogCancel>
+                                                    <AlertDialogAction className="bg-sky-800" onClick={() => handleApprove(pengaduan, true)}>
+                                                        Ya, saya yakin!
+                                                    </AlertDialogAction>
+                                                </AlertDialogFooter>
+                                            </AlertDialogContent>
+                                        </AlertDialog>
+                                        <AlertDialog>
+                                            <AlertDialogTrigger asChild>
+                                                <Button variant={'destructive'}>Tolak</Button>
+                                            </AlertDialogTrigger>
+                                            <AlertDialogContent>
+                                                <AlertDialogHeader>
+                                                    <AlertDialogTitle>Apakah Anda yakin ingin menolak pengaduan ini?</AlertDialogTitle>
+                                                    <AlertDialogDescription>Aksi ini tidak dapat dibatalkan.</AlertDialogDescription>
+                                                </AlertDialogHeader>
+                                                <AlertDialogFooter>
+                                                    <AlertDialogCancel>Batal</AlertDialogCancel>
+                                                    <AlertDialogAction className="bg-red-500" onClick={() => handleReject(pengaduan, false)}>
+                                                        Ya, saya yakin!
+                                                    </AlertDialogAction>
+                                                </AlertDialogFooter>
+                                            </AlertDialogContent>
+                                        </AlertDialog>
                                     </div>
                                 )}
                             </CardContent>

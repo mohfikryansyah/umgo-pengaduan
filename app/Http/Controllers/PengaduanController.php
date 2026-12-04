@@ -53,7 +53,7 @@ class PengaduanController extends Controller
             'isi' => 'required',
             'bidang' => 'required|in:Akademik,Kemahasiswaan,Keuangan dan Umum,Khusus',
             'berkas' => 'required|array|min:1',
-            'berkas.*' => 'required|mimes:jpg,jpeg,png|file|max:1024',
+            'berkas.*' => 'required|mimes:jpg,jpeg,png,pdf|file|max:1024',
         ]);
 
         DB::beginTransaction();
@@ -131,6 +131,18 @@ class PengaduanController extends Controller
         $validatedData = $request->validate([
             'validasi_rektor' => 'required|boolean'
         ]);
+
+        if ($validatedData['validasi_rektor']) {
+            $pengaduan->status()->update([
+                'tindakan' => 'Pengaduan telah divalidasi oleh Rektor',
+                'status' => 'Diproses'
+            ]);
+        } else {
+            $pengaduan->status()->update([
+                'tindakan' => 'Pengaduan ditolak oleh Rektor',
+                'status' => 'Ditolak'
+            ]);
+        }
 
         $pengaduan->update([
             'validasi_rektor' => $validatedData['validasi_rektor']
