@@ -22,7 +22,7 @@ class StoreMasterDataMahasiswaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nim' => ['required', 'string', 'max:20', 'unique:master_data_mahasiswas,nim'],
+            'nim' => ['required', 'string', 'max:20', 'alpha_num','unique:master_data_mahasiswas,nim'],
             'nama_lengkap' => ['required', 'string', 'max:255', 'regex:/^[\pL\s]+$/u'],
         ];
     }
